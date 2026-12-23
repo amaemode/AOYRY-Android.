@@ -31,7 +31,8 @@ jobs:
 
       - name: Extract AOYRY project
         run: |
-          ARCHIVE=$(find . -maxdepth 1 -name "*.zip" -print -quit)
+          ARCHIVE="AOYRY_Android_Fixed_Source.zip"
+test -f "$ARCHIVE"
           test -n "$ARCHIVE"
           mkdir extracted
           unzip -q "$ARCHIVE" -d extracted

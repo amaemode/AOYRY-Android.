@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
   push:
     paths:
-      - "*.zip"
+      - "AOYRY_Android_Fixed_Source.zip"
       - ".github/workflows/android-apk.yml"
 
 jobs:
@@ -32,8 +32,7 @@ jobs:
       - name: Extract AOYRY project
         run: |
           ARCHIVE="AOYRY_Android_Fixed_Source.zip"
-test -f "$ARCHIVE"
-          test -n "$ARCHIVE"
+          test -f "$ARCHIVE"
           mkdir extracted
           unzip -q "$ARCHIVE" -d extracted
           PROJECT=$(find extracted -name settings.gradle -printf '%h\n' | head -n 1)
